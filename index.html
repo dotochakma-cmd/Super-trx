@@ -2,8 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TRX Earn</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src='//libtl.com/sdk.js' data-zone='12433518' data-sdk='show_12433518'></script>
 <style>
 :root{--bg:#0b0d14;--card:#151826;--line:#242942;--tx:#f3f4f8;--mu:#8b91ab;--ac:#ff2d3d;--ac2:#ff8a3d;--ok:#35d49a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5fa;--card:#fff;--line:#e3e6f0;--tx:#161a2b;--mu:#667090}}
@@ -88,8 +86,8 @@ nav b{display:block;font-size:20px}
 </nav>
 <script>
 var S={bal:0,today:0,w:0,rate:0.05,log:[]};
-var tg=window.Telegram&&window.Telegram.WebApp;
-try{if(tg){tg.ready();tg.expand();var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){document.getElementById('nm').textContent=u.first_name;document.getElementById('ini').textContent=u.first_name[0]}}}catch(e){}
+var tg=null;
+function initTg(){try{tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();var u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){$('nm').textContent=u.first_name;$('ini').textContent=u.first_name[0]}}}catch(e){}}
 function $(i){return document.getElementById(i)}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
 function go(n){document.querySelectorAll('.tab').forEach(function(e){e.classList.toggle('on',e.id===n)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)})}
@@ -110,4 +108,7 @@ function copyRef(){try{navigator.clipboard.writeText($('ref').value);toast('Link
 function share(){var l=$('ref').value;if(tg)tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(l));else copyRef()}
 function wd(){var a=parseFloat($('amt').value);if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test($('addr').value))return toast('Enter a valid TRX address');if(!(a>=10))return toast('Minimum is 10 TRX');if(a>S.bal)return toast('Not enough balance');toast('Request sent (demo)')}
 render();
+function ld(src,at){try{var s=document.createElement('script');s.src=src;s.async=true;for(var k in at){s.setAttribute(k,at[k])}document.head.appendChild(s);return s}catch(e){}}
+var ts=ld('https://telegram.org/js/telegram-web-app.js');if(ts)ts.onload=initTg;
+ld('https://libtl.com/sdk.js',{'data-zone':ZONE,'data-sdk':'show_'+ZONE});
 </script></body></html>
